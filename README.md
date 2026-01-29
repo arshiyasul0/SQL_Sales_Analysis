@@ -61,3 +61,41 @@ Columns include:
 ```sql
 SELECT SUM(sales) AS total_sales
 FROM superstore_sales;
+
+2️⃣ Total Sales by Region
+
+SELECT region, SUM(sales) AS total_sales
+FROM superstore_sales
+GROUP BY region
+ORDER BY total_sales DESC;
+
+3️⃣ Total Sales by Category
+
+SELECT category, SUM(sales) AS total_sales
+FROM superstore_sales
+GROUP BY category
+ORDER BY total_sales DESC;
+
+4️⃣ Top 5 Products by Sales
+
+SELECT product_name, SUM(sales) AS total_sales
+FROM superstore_sales
+GROUP BY product_name
+ORDER BY total_sales DESC
+LIMIT 5;
+
+5️⃣ Sales by Segment
+
+SELECT segment, SUM(sales) AS total_sales
+FROM superstore_sales
+GROUP BY segment
+ORDER BY total_sales DESC;
+
+6️⃣ Monthly Sales Trend
+
+SELECT
+  DATE_TRUNC('month', order_date) AS month,
+  SUM(sales) AS total_sales
+FROM superstore_sales
+GROUP BY month
+ORDER BY month;
