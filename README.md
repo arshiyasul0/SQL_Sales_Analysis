@@ -57,8 +57,8 @@ Columns include:
 
 ## 🔍 SQL Analysis Performed
 
-### 1️⃣ Total Sales
-```sql
+1️⃣ Total Sales
+
 SELECT SUM(sales) AS total_sales
 FROM superstore_sales;
 
